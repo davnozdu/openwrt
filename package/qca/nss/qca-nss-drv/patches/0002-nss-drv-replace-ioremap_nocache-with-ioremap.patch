@@ -128,9 +128,9 @@ Signed-off-by: Robert Marko <robimarko@gmail.com>
  		return -EFAULT;
 --- a/nss_hal/nss_hal.c
 +++ b/nss_hal/nss_hal.c
-@@ -78,9 +78,9 @@ int nss_hal_firmware_load(struct nss_ctx
- 		return rc;
+@@ -73,9 +73,9 @@ int nss_hal_firmware_load(struct nss_ctx
  	}
+ 
  
 -	load_mem = ioremap_nocache(npd->load_addr, nss_fw->size);
 +	load_mem = ioremap(npd->load_addr, nss_fw->size);
@@ -142,7 +142,7 @@ Signed-off-by: Robert Marko <robimarko@gmail.com>
  	}
 --- a/nss_meminfo.c
 +++ b/nss_meminfo.c
-@@ -728,7 +728,7 @@ bool nss_meminfo_init(struct nss_ctx_ins
+@@ -735,7 +735,7 @@ bool nss_meminfo_init(struct nss_ctx_ins
  	/*
  	 * meminfo_start is the label where the start address of meminfo map is stored.
  	 */
